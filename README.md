@@ -1,59 +1,100 @@
-# Codeguide Starter Fullstack
+# Aplikasi Pencatatan Keuangan Pribadi Modern
 
-A modern web application starter template built with Next.js 15, featuring authentication, database integration, and dark mode support.
+Aplikasi web modern untuk mencatat pemasukan & pengeluaran dengan dashboard interaktif, grafik statistik, dan fitur ekspor data. Dibangun dengan **Next.js 15**, **React**, **Tailwind CSS**, **PostgreSQL**, dan **Drizzle ORM**.
 
-## Tech Stack
+## ✨ Fitur Utama
 
-- **Framework:** [Next.js 15](https://nextjs.org/) (App Router with Turbopack)
-- **Language:** TypeScript
-- **Authentication:** [Better Auth](https://better-auth.com/)
-- **Database:** [Drizzle ORM](https://orm.drizzle.team/) with PostgreSQL
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **UI Components:** [shadcn/ui](https://ui.shadcn.com/) (New York style)
-- **Theme System:** [next-themes](https://github.com/pacocoursey/next-themes)
-- **Icons:** [Lucide React](https://lucide.dev/)
+### 🔐 Authentication & Multi-User
+- Register & Login dengan JWT
+- Multi-user support dengan Better Auth
+- Session management yang aman
 
-## Prerequisites
+### 💰 Manajemen Keuangan
+- CRUD pemasukan & pengeluaran
+- CRUD kategori transaksi dengan warna & icon
+- Upload bukti struk/foto
+- Pencarian & filter transaksi
+- Dark mode support
 
-Before you begin, ensure you have the following:
-- Node.js 18+ installed
-- Docker and Docker Compose (for database setup)
-- Generated project documents from [CodeGuide](https://codeguide.dev/) for best development experience
+### 📊 Dashboard Interaktif
+- Real-time financial statistics
+- Bar chart pemasukan vs pengeluaran
+- Pie chart komposisi kategori
+- Line chart tren bulanan
+- Summary saldo & profit/loss
+- Recent transactions display
 
-## Getting Started
+### 📱 Responsive & Modern UI
+- Mobile-first design
+- Dark mode toggle
+- Smooth transitions & animations
+- Professional charts dengan Recharts
+- shadcn/ui components
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd codeguide-starter-fullstack
-   ```
+### 📤 Data Export
+- Export CSV dan PDF
+- Filtered data export
+- Customizable date ranges
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 20+
+- PostgreSQL 14+
+- npm atau yarn
+
+### Installation
+
+1. **Clone repository**
+```bash
+git clone <repository-url>
+cd finance-tracker
+```
 
 2. **Install dependencies**
-   ```bash
-   npm install
-   # or
-   yarn install
-   # or
-   pnpm install
-   ```
+```bash
+npm install
+```
 
-3. **Environment Variables Setup**
-   - Copy the `.env.example` file to `.env`:
-     ```bash
-     cp .env.example .env
-     ```
-   - The default values work with Docker setup, modify as needed
+3. **Setup environment variables**
+```bash
+cp .env.example .env.local
+```
 
-4. **Start the development server**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   # or
-   pnpm dev
-   ```
+Edit `.env.local`:
+```env
+# Database
+DATABASE_URL="postgresql://username:password@localhost:5432/finance_tracker"
 
-5. **Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.**
+# Auth
+BETTER_AUTH_SECRET="your-secret-key"
+BETTER_AUTH_URL="http://localhost:3000"
+
+# App URL
+NEXT_PUBLIC_APP_URL="http://localhost:3000"
+```
+
+4. **Setup database**
+```bash
+# Start PostgreSQL (jika menggunakan Docker)
+npm run db:up
+
+# Generate migration files
+npm run db:generate
+
+# Run migrations
+npm run db:push
+
+# (Opsional) Seed default categories
+npm run db:seed
+```
+
+5. **Start development server**
+```bash
+npm run dev
+```
+
+Buka [http://localhost:3000](http://localhost:3000) untuk melihat aplikasi.
 
 ## Configuration
 
